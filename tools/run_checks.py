@@ -71,6 +71,16 @@ def run(command: list[str], log_name: str, title: str) -> int:
     return completed.returncode
 
 
+def scrub_junit() -> None:
+    """junit 由 pytest 写入，含运行主机名；统一替换成中性标记。"""
+    path = CHECKS / "junit.xml"
+    if not path.exists():
+        return
+    text = path.read_text(encoding="utf-8")
+    text = re.sub(r'hostname="[^"]*"', 'hostname="pytest-runner"', text)
+    path.write_text(text, encoding="utf-8")
+
+
 def export_openapi() -> int:
     from fastapi.testclient import TestClient
 
@@ -95,6 +105,7 @@ def main() -> int:
         ),
         "ac.log": run([PY, "tools/ac_evidence.py"], "ac.log", "AC1 / AC2 / AC3 / 审计证据"),
     }
+    scrub_junit()
     codes["openapi.json"] = export_openapi()
     failed = [name for name, code in codes.items() if code != 0]
     print("RESULT:", "PASS" if not failed else f"FAIL {failed}")
