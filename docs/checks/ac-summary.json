@@ -26,8 +26,8 @@
     },
     {
       "item": "列表 active_rule 指向新规则",
-      "expected": "3af3d916-95d5-44db-9172-361763fcfc14",
-      "actual": "3af3d916-95d5-44db-9172-361763fcfc14",
+      "expected": "a0c7e17f-7516-4d93-b7bb-85fee148b389",
+      "actual": "a0c7e17f-7516-4d93-b7bb-85fee148b389",
       "pass": true
     },
     {

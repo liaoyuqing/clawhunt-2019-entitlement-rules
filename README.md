@@ -89,7 +89,7 @@ python -m uvicorn app.main:app
 python -m pytest -q
 ```
 
-真实末行：`77 passed in 158.81s`（2026-12-01 本机实测，完整输出见 `docs/checks/pytest.log`）。
+真实末行：`77 passed in 211.00s`（2026-12-01 本机实测，完整输出见 `docs/checks/pytest.log`）。
 
 - 测试库与运行时同库（`ACAD_DATABASE_URL` / `ACAD_PG*` 指向专用库），每个用例前 `TRUNCATE` 三张表，互不残留。
 - 会话级夹具先执行 `alembic upgrade head`，用例面对的是真实迁移后的结构。

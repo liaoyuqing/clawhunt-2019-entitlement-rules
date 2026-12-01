@@ -1,5 +1,5 @@
 # AC2 新 quota 小于已用门数时 remaining 返回 0
-# generated_at: 2026-12-01T14:06:34+00:00
+# generated_at: 2026-12-01T14:19:41+00:00
 # command: python tools/ac_evidence.py
 # app: FastAPI / SQLAlchemy 2 / PostgreSQL 16
 # fields: AC | 检查项 | 期望 | 实测 | 证据文件

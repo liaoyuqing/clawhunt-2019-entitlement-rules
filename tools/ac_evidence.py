@@ -56,9 +56,7 @@ class Recorder:
         self.checks.append(
             {"item": item, "expected": expected, "actual": actual, "pass": ok}
         )
-        self.lines.append(
-            f"{self.name} | {item} | {expected} | {actual} | {self.name.lower()}-{self.slug()}.log"
-        )
+        self.lines.append(f"{self.name} | {item} | {expected} | {actual} | {self.filename()}")
 
     def note(self, message: str) -> None:
         self.lines.append(f"# {message}")
@@ -70,6 +68,12 @@ class Recorder:
             "AC3": "forbidden",
             "AUDIT": "audit",
         }[self.name]
+
+    def filename(self) -> str:
+        """AC 证据文件名：ac1-active.log / ac2-remaining.log / ac3-forbidden.log / audit.log。"""
+        if self.name == "AUDIT":
+            return "audit.log"
+        return f"{self.name.lower()}-{self.slug()}.log"
 
     def write(self) -> None:
         CHECKS.mkdir(parents=True, exist_ok=True)
@@ -83,7 +87,7 @@ class Recorder:
             "",
         ]
         footer = ["", f"RESULT: {'PASS' if self.failed == 0 else 'FAIL'}", ""]
-        target = CHECKS / f"{self.name.lower()}-{self.slug()}.log"
+        target = CHECKS / self.filename()
         target.write_text("\n".join(header + self.lines + footer), encoding="utf-8")
 
 

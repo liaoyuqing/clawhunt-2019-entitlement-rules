@@ -1,7 +1,7 @@
 # 建库 + Alembic 迁移 + 结构自检
 # command: python scripts/prepare_db.py
 # cwd: .
-# started_at: 2026-12-01T14:03:42+00:00
+# started_at: 2026-12-01T14:15:57+00:00
 # exit_code: 0
 # last_line: READY
 

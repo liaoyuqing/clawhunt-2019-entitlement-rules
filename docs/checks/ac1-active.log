@@ -1,5 +1,5 @@
 # AC1 同一等级启用新规则后只有 1 条 active
-# generated_at: 2026-12-01T14:06:32+00:00
+# generated_at: 2026-12-01T14:19:40+00:00
 # command: python tools/ac_evidence.py
 # app: FastAPI / SQLAlchemy 2 / PostgreSQL 16
 # fields: AC | 检查项 | 期望 | 实测 | 证据文件
@@ -8,7 +8,7 @@ AC1 | 第一次启用状态码 | 200 | 200 | ac1-active.log
 AC1 | 第二次启用状态码 | 200 | 200 | ac1-active.log
 AC1 | 库内 vip active 条数 | 1 | 1 | ac1-active.log
 AC1 | 列表 active_count | 1 | 1 | ac1-active.log
-AC1 | 列表 active_rule 指向新规则 | 3af3d916-95d5-44db-9172-361763fcfc14 | 3af3d916-95d5-44db-9172-361763fcfc14 | ac1-active.log
+AC1 | 列表 active_rule 指向新规则 | a0c7e17f-7516-4d93-b7bb-85fee148b389 | a0c7e17f-7516-4d93-b7bb-85fee148b389 | ac1-active.log
 AC1 | 旧规则在历史里的状态 | inactive | inactive | ac1-active.log
 # 检查项 AC1 由 tests/test_activate.py::test_ac1_second_activation_leaves_single_active_rule 覆盖
 

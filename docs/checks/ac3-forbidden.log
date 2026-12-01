@@ -1,5 +1,5 @@
 # AC3 运营专员调用 activate 返回 403（运营主管 200 对照）
-# generated_at: 2026-12-01T14:06:37+00:00
+# generated_at: 2026-12-01T14:19:42+00:00
 # command: python tools/ac_evidence.py
 # app: FastAPI / SQLAlchemy 2 / PostgreSQL 16
 # fields: AC | 检查项 | 期望 | 实测 | 证据文件
