@@ -1,0 +1,11 @@
+# pytest 全量用例
+# command: python -m pytest -p no:asyncio -o addopts= -q --junitxml=docs/checks/junit.xml
+# cwd: .
+# started_at: 2026-12-01T14:03:44+00:00
+# exit_code: 0
+# last_line: 77 passed in 158.81s (0:02:38)
+
+........................................................................ [ 93%]
+.....                                                                    [100%]
+- generated xml file: .\docs\checks\junit.xml -
+77 passed in 158.81s (0:02:38)

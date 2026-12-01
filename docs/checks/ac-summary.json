@@ -1,0 +1,176 @@
+{
+  "AC1": [
+    {
+      "item": "第一次启用状态码",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "item": "第二次启用状态码",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "item": "库内 vip active 条数",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "item": "列表 active_count",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "item": "列表 active_rule 指向新规则",
+      "expected": "3af3d916-95d5-44db-9172-361763fcfc14",
+      "actual": "3af3d916-95d5-44db-9172-361763fcfc14",
+      "pass": true
+    },
+    {
+      "item": "旧规则在历史里的状态",
+      "expected": "inactive",
+      "actual": "inactive",
+      "pass": true
+    }
+  ],
+  "AC2": [
+    {
+      "item": "余额接口状态码",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "item": "quota",
+      "expected": 3,
+      "actual": 3,
+      "pass": true
+    },
+    {
+      "item": "used",
+      "expected": 5,
+      "actual": 5,
+      "pass": true
+    },
+    {
+      "item": "remaining",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "item": "remaining 是否被截到 0（不出现负数）",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "item": "over_quota",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "AC3": [
+    {
+      "item": "运营专员 activate 状态码",
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    {
+      "item": "错误码",
+      "expected": "forbidden",
+      "actual": "forbidden",
+      "pass": true
+    },
+    {
+      "item": "缺少的权限",
+      "expected": "academy.entitlement.config",
+      "actual": "academy.entitlement.config",
+      "pass": true
+    },
+    {
+      "item": "调用方角色",
+      "expected": [
+        "academy_specialist"
+      ],
+      "actual": [
+        "academy_specialist"
+      ],
+      "pass": true
+    },
+    {
+      "item": "专员调用后库内 active 条数（保持不变）",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "item": "运营主管 activate 状态码（对照）",
+      "expected": 200,
+      "actual": 200,
+      "pass": true
+    },
+    {
+      "item": "主管调用后库内 active 条数",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    }
+  ],
+  "AUDIT": [
+    {
+      "item": "审计条数",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "item": "动作顺序",
+      "expected": [
+        "create",
+        "activate"
+      ],
+      "actual": [
+        "create",
+        "activate"
+      ],
+      "pass": true
+    },
+    {
+      "item": "create 的 before_state",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "item": "create 的 after_state.status",
+      "expected": "inactive",
+      "actual": "inactive",
+      "pass": true
+    },
+    {
+      "item": "activate 的 before_state.status",
+      "expected": "inactive",
+      "actual": "inactive",
+      "pass": true
+    },
+    {
+      "item": "activate 的 after_state.status",
+      "expected": "active",
+      "actual": "active",
+      "pass": true
+    },
+    {
+      "item": "审计里的操作人",
+      "expected": "u-ops-director",
+      "actual": "u-ops-director",
+      "pass": true
+    }
+  ]
+}

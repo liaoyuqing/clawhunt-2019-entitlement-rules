@@ -1,0 +1,12 @@
+# AC1 / AC2 / AC3 / 审计证据
+# command: python tools/ac_evidence.py
+# cwd: .
+# started_at: 2026-12-01T14:06:25+00:00
+# exit_code: 0
+# last_line: AUDIT: PASS (7 checks)
+
+evidence checks: 26 total, 0 failed
+AC1: PASS (6 checks)
+AC2: PASS (6 checks)
+AC3: PASS (7 checks)
+AUDIT: PASS (7 checks)

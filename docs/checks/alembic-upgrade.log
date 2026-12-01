@@ -1,0 +1,18 @@
+# 建库 + Alembic 迁移 + 结构自检
+# command: python scripts/prepare_db.py
+# cwd: .
+# started_at: 2026-12-01T14:03:42+00:00
+# exit_code: 0
+# last_line: READY
+
+database: clawhunt2019 already exists
+migration: head applied
+table: academy_entitlement_rule [ok]
+table: academy_entitlement_rule_audit [ok]
+table: academy_entitlement_deduction [ok]
+index: uq_acad_entitlement_rule_active_level ok
+READY
+
+# stderr
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.

@@ -1,0 +1,16 @@
+# AC2 新 quota 小于已用门数时 remaining 返回 0
+# generated_at: 2026-12-01T14:06:34+00:00
+# command: python tools/ac_evidence.py
+# app: FastAPI / SQLAlchemy 2 / PostgreSQL 16
+# fields: AC | 检查项 | 期望 | 实测 | 证据文件
+
+AC2 | 余额接口状态码 | 200 | 200 | ac2-remaining.log
+AC2 | quota | 3 | 3 | ac2-remaining.log
+AC2 | used | 5 | 5 | ac2-remaining.log
+AC2 | remaining | 0 | 0 | ac2-remaining.log
+AC2 | remaining 是否被截到 0（不出现负数） | True | True | ac2-remaining.log
+AC2 | over_quota | True | True | ac2-remaining.log
+# 手工算式 3 - 5 = -2，接口按 max(0, quota - used) 返回 0
+# 检查项 AC2 由 tests/test_balance.py::test_ac2_remaining_is_zero_when_used_exceeds_quota 覆盖
+
+RESULT: PASS
