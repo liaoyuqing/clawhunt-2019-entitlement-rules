@@ -23,7 +23,7 @@ app/
   integrations/crm_dict.py 字典客户端（内置桩 / HTTP 两种实现）
 alembic/versions/0001_entitlement_rules.py  建表、索引、触发器
 scripts/prepare_db.py     建库 + 迁移 + 结构自检
-tests/                    77 条 pytest 用例
+tests/                    79 条 pytest 用例
 tools/ac_evidence.py      AC1 / AC2 / AC3 / 审计证据
 tools/run_checks.py       一条命令跑完迁移、测试、证据、OpenAPI
 docs/checks/              机器可读日志（pytest / alembic / ac1 / ac2 / ac3 / audit）
@@ -39,8 +39,8 @@ docs/openapi.json         导出的 OpenAPI 契约
 | 变量 | 必填 | 说明 |
 | --- | --- | --- |
 | `ACAD_DATABASE_URL` | 二选一 | 完整 DSN；设置后优先使用 |
-| `ACAD_PGHOST` / `ACAD_PGPORT` / `ACAD_PGUSER` / `ACAD_PGPASSWORD` / `ACAD_PGDATABASE` | 二选一 | 分段拼装 DSN，数据库默认 `clawhunt2019` |
-| `ACAD_ADMIN_DATABASE` | 否 | 建库时连的维护库，默认 `postgres` |
+| `ACAD_PGHOST` / `ACAD_PGPORT` / `ACAD_PGUSER` / `ACAD_PGPASSWORD` / `ACAD_PGDATABASE` | 二选一 | 分段拼装 DSN；库名必填，无默认值，未设置即报 `ConfigError` |
+| `ACAD_ADMIN_DATABASE` | 是 | 建库时连的维护库，必填，无默认值，不猜库名 |
 | `ACAD_TIMEZONE` | 否 | 服务端时区，默认 `Asia/Shanghai`，用于判定「不早于今天」 |
 | `CRM_DICT_BASE_URL` | 否 | 设置后走真实 S2-CRM 字典接口，未设置用内置桩 |
 | `CRM_DICT_TIMEOUT` | 否 | 字典请求超时秒数，默认 2 |
@@ -62,7 +62,7 @@ python scripts/prepare_db.py
 真实输出：
 
 ```
-database: clawhunt2019 created
+database: clawhunt2019c created
 migration: head applied
 table: academy_entitlement_rule [ok]
 table: academy_entitlement_rule_audit [ok]
@@ -71,7 +71,9 @@ index: uq_acad_entitlement_rule_active_level ok
 READY
 ```
 
-再次执行时首行变为 `database: clawhunt2019 already exists`，其余不变。迁移执行记录见 `docs/checks/alembic-upgrade.log`。
+再次执行时首行变为 `database: clawhunt2019c already exists`，其余不变。迁移执行记录见 `docs/checks/alembic-upgrade.log`。
+
+分段变量缺 `ACAD_PGDATABASE`（或 `ACAD_ADMIN_DATABASE`）时不会回退到任何同名校验库，进程启动即 `ConfigError: 环境变量 ACAD_PGDATABASE 未设置`，避免误连别的环境里同名库。
 
 启动服务（端口按部署需要指定，日志里不会出现具体地址）：
 
@@ -89,11 +91,11 @@ python -m uvicorn app.main:app
 python -m pytest -q
 ```
 
-真实末行：`77 passed in 211.00s`（2026-12-01 本机实测，完整输出见 `docs/checks/pytest.log`）。
+真实末行：`79 passed in 113.17s`（2026-12-01 本机实测，完整输出见 `docs/checks/pytest.log`；耗时随机器与库负载变化，只作量级参考）。
 
 - 测试库与运行时同库（`ACAD_DATABASE_URL` / `ACAD_PG*` 指向专用库），每个用例前 `TRUNCATE` 三张表，互不残留。
 - 会话级夹具先执行 `alembic upgrade head`，用例面对的是真实迁移后的结构。
-- 用例覆盖：结构约束 14、字典 6、新建校验 14、分组列表 5、启用事务与 AC1 9、AC2 余额 9、AC3 权限 11、审计 4、租户隔离 5，合计 77。
+- 用例覆盖：配置 2、结构约束 14、字典 6、新建校验 14、分组列表 5、启用事务与 AC1 9、AC2 余额 9、AC3 权限 11、审计 4、租户隔离 5，合计 79。
 
 一条命令产出全部证据：
 
@@ -165,7 +167,7 @@ CREATE UNIQUE INDEX uq_acad_entitlement_rule_active_level
 | 文件 | 内容 |
 | --- | --- |
 | `docs/checks/alembic-upgrade.log` | 建库、迁移、结构自检的真实输出与退出码 |
-| `docs/checks/pytest.log` | 77 条用例全文，末行 passed |
+| `docs/checks/pytest.log` | 79 条用例全文，末行 passed |
 | `docs/checks/junit.xml` | JUnit 机器可读结果 |
 | `docs/checks/ac1-active.log` | AC1：二次启用后库内 active 计数为 1、旧规则 inactive |
 | `docs/checks/ac2-remaining.log` | AC2：quota 3 / used 5 → remaining 0 |

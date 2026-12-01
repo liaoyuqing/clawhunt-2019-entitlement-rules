@@ -1,5 +1,5 @@
 # AUDIT 每次变更写审计日志并记录变更前后值
-# generated_at: 2026-12-01T14:19:43+00:00
+# generated_at: 2026-12-01T14:53:30+00:00
 # command: python tools/ac_evidence.py
 # app: FastAPI / SQLAlchemy 2 / PostgreSQL 16
 # fields: AC | 检查项 | 期望 | 实测 | 证据文件

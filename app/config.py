@@ -29,7 +29,7 @@ def _build_dsn() -> str:
         password=_env("ACAD_PGPASSWORD"),
         host=_env("ACAD_PGHOST"),
         port=int(os.environ.get("ACAD_PGPORT", "5432")),
-        database=os.environ.get("ACAD_PGDATABASE", "clawhunt2019"),
+        database=_env("ACAD_PGDATABASE"),
     )
     return url.render_as_string(hide_password=False)
 
@@ -47,7 +47,7 @@ class Settings:
 def get_settings() -> Settings:
     return Settings(
         database_url=_build_dsn(),
-        admin_database=os.environ.get("ACAD_ADMIN_DATABASE", "postgres"),
+        admin_database=_env("ACAD_ADMIN_DATABASE"),
         timezone=os.environ.get("ACAD_TIMEZONE", "Asia/Shanghai"),
         crm_dict_base_url=os.environ.get("CRM_DICT_BASE_URL") or None,
         crm_dict_timeout=float(os.environ.get("CRM_DICT_TIMEOUT", "2.0")),
